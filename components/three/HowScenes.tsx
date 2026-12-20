@@ -58,7 +58,7 @@ function Match({ bExpr, bMesh, refPose, hideCam }: { hideCam?: CamId; bExpr?: ()
       <group position={A_POS} rotation={[0, 2.2, 0]} scale={S}>
         <Athlete kit="#F4F6FA" shorts="#1B2130" socks="#F4F6FA" skin="#B9805A" hair="#16100C" hairStyle="buzz" expr={EXPR.focus} pose={{ armsUp: 0.3 }} />
       </group>
-      <group position={REF_POS} rotation={[0, refYaw, 0]} scale={S}>
+      <group visible={hideCam !== 'R'} position={REF_POS} rotation={[0, refYaw, 0]} scale={S}>
         <Athlete outfit="referee" skin="#F0C29E" hairStyle="buzz" expr={EXPR.focus} pose={refPose} />
       </group>
     </>
