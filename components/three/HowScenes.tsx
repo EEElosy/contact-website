@@ -15,7 +15,7 @@ const REF_POS = new THREE.Vector3(-26, 0, -6);
 const INCIDENT = new THREE.Vector3(-41.3, 1.1, 1.8);
 const S = 0.75;
 
-function CamRig({ position, target, height }: { position: [number, number, number]; target: THREE.Vector3; height: number }) {
+function CamRig({ position, target, height, tilt }: { position: [number, number, number]; target: THREE.Vector3; height: number; tilt: number }) {
   const yaw = Math.atan2(target.x - position[0], target.z - position[2]);
   return (
     <group position={position}>
@@ -23,7 +23,7 @@ function CamRig({ position, target, height }: { position: [number, number, numbe
         <cylinderGeometry args={[0.15, 0.2, height, 8]} />
         <meshStandardMaterial color="#2A3348" />
       </mesh>
-      <group position={[0, height + 0.5, 0]} rotation={[0, yaw, 0]}>
+      <group position={[0, height + 0.5, 0]} rotation={[-THREE.MathUtils.degToRad(tilt), yaw, 0, 'YXZ']}>
         <mesh>
           <boxGeometry args={[1.1, 0.8, 1.8]} />
           <meshStandardMaterial color="#1B2232" roughness={0.4} />
@@ -41,16 +41,16 @@ function CamRig({ position, target, height }: { position: [number, number, numbe
   );
 }
 
-function Match({ bExpr, bMesh, refPose }: { bExpr?: () => import('@/lib/expressions').Expr; bMesh?: () => import('./Character').MeshState; refPose?: () => import('./Character').Pose }) {
+function Match({ bExpr, bMesh, refPose, hideCam }: { hideCam?: CamId; bExpr?: () => import('@/lib/expressions').Expr; bMesh?: () => import('./Character').MeshState; refPose?: () => import('./Character').Pose }) {
   const refYaw = Math.atan2(INCIDENT.x - REF_POS.x, INCIDENT.z - REF_POS.z);
   return (
     <>
       <NightLights />
       <StadiumLights />
       <Pitch />
-      {CAMERAS.filter((c) => c.id !== 'R').map((c) => {
+      {CAMERAS.filter((c) => c.id !== 'R' && c.id !== hideCam).map((c) => {
         const [x, z] = toWorld(c.x, c.y);
-        return <CamRig key={c.id} position={[x, 0, z]} target={INCIDENT} height={c.height} />;
+        return <CamRig key={c.id} position={[x, 0, z]} target={INCIDENT} height={c.height} tilt={c.tilt} />;
       })}
       <group position={B_POS} rotation={[0, 0.5, 0]} scale={S}>
         <Athlete kit="#2F6BFF" expr={bExpr ?? EXPR.focus} mesh={bMesh} pose={{ armsUp: 0.15 }} />
@@ -91,7 +91,8 @@ function FrameInner({ selected }: { selected: CamId }) {
       tgtLook.set(INCIDENT.x, 1.2, INCIDENT.z);
     } else {
       tgtPos.set(x, c.height + 0.6, z);
-      tgtLook.set(ax, 0, az);
+      const rise = Math.hypot(ax - x, az - z) * Math.tan(THREE.MathUtils.degToRad(c.tilt));
+      tgtLook.set(ax, tgtPos.y + rise, az);
     }
     const k = 1 - Math.pow(0.002, dt);
     cam.current.position.lerp(tgtPos, k);
@@ -101,7 +102,8 @@ function FrameInner({ selected }: { selected: CamId }) {
   return (
     <>
       <PerspectiveCamera ref={cam} makeDefault fov={46} near={0.1} far={400} position={[-30, 20, 40]} />
-      <Match />
+      {/* hide the selected camera's own model, otherwise it blocks its view */}
+      <Match hideCam={selected} />
     </>
   );
 }

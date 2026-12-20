@@ -55,7 +55,7 @@ export default function HowPage() {
               <p className="font-mono text-xs uppercase tracking-widest text-pitch">Camera {cam}</p>
               <p className="mt-1 font-display text-lg font-bold">{h.cameras[cam]}</p>
               <p className="mt-2 font-mono text-xs text-mist">
-                FOV {def.fov * 2}° · {def.height} m
+                FOV {def.fov * 2}° · {def.height} m{def.tilt > 0 && ` · ↑ ${def.tilt}°`}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {CAMERAS.map((c) => (

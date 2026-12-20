@@ -156,7 +156,7 @@ export const tr: Dict = {
     title: 'Mercekten bileğe iki saniyeden kısa sürede.',
     sub: 'Sistemi parçalarına ayırmak için kaydırın.',
     parts: [
-      { k: 'Kamera', body: 'Altısı tribünlerde, biri hakemin üzerinde olmak üzere senkronize yedi 4K kamera.' },
+      { k: 'Kamera', body: 'Altısı zemine yakın ve yukarı bakan, biri hakemin üzerinde olmak üzere senkronize yedi 4K kamera.' },
       { k: 'Uç sunucu', body: 'Stadyumdaki GPU sunucusu. Yüzler stadyumda analiz edilir, video olarak dışarı çıkmaz.' },
       { k: 'Bulut', body: 'Raporlama, model güncellemeleri ve kayıtlar için yalnızca anonim sinyalleri alır.' },
       { k: 'Hakem cihazı', body: 'Sinyal bileklikte ve VAR ekranında görünür. Hiçbir karar otomatik verilmez.' },

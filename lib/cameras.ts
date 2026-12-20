@@ -1,7 +1,7 @@
 // Camera layout on a 105 x 68 m pitch, in map units of 0.1 m
 // (x: 0..1050 west → east, y: 0..680 north → south).
 // Cameras 3 and 4 sit on the touchlines at the halfway line (where the centre circle is),
-// not behind the goals.
+// not behind the goals. All six pitch cameras film from near ground level, tilted upward.
 
 export type CamId = '1' | '2' | '3' | '4' | '5' | '6' | 'R';
 
@@ -14,16 +14,17 @@ export type CamDef = {
   fov: number; // half-angle in degrees for the coverage cone
   range: number; // cone length in map units
   height: number; // metres above the pitch
+  tilt: number; // degrees the camera looks up from horizontal
 };
 
 export const CAMERAS: CamDef[] = [
-  { id: '5', x: -28, y: -28, aimX: 250, aimY: 330, fov: 24, range: 560, height: 16 },
-  { id: '3', x: 525, y: -46, aimX: 525, aimY: 360, fov: 34, range: 520, height: 18 },
-  { id: '6', x: 1078, y: -28, aimX: 800, aimY: 330, fov: 24, range: 560, height: 16 },
-  { id: '1', x: -28, y: 708, aimX: 250, aimY: 350, fov: 24, range: 560, height: 16 },
-  { id: '4', x: 525, y: 726, aimX: 525, aimY: 320, fov: 34, range: 520, height: 18 },
-  { id: '2', x: 1078, y: 708, aimX: 800, aimY: 350, fov: 24, range: 560, height: 16 },
-  { id: 'R', x: 525, y: 340, aimX: 180, aimY: 340, fov: 30, range: 330, height: 1.75 },
+  { id: '5', x: -28, y: -28, aimX: 250, aimY: 330, fov: 24, range: 560, height: 0.5, tilt: 10 },
+  { id: '3', x: 525, y: -46, aimX: 525, aimY: 360, fov: 34, range: 520, height: 0.5, tilt: 10 },
+  { id: '6', x: 1078, y: -28, aimX: 800, aimY: 330, fov: 24, range: 560, height: 0.5, tilt: 10 },
+  { id: '1', x: -28, y: 708, aimX: 250, aimY: 350, fov: 24, range: 560, height: 0.5, tilt: 10 },
+  { id: '4', x: 525, y: 726, aimX: 525, aimY: 320, fov: 34, range: 520, height: 0.5, tilt: 10 },
+  { id: '2', x: 1078, y: 708, aimX: 800, aimY: 350, fov: 24, range: 560, height: 0.5, tilt: 10 },
+  { id: 'R', x: 525, y: 340, aimX: 180, aimY: 340, fov: 30, range: 330, height: 1.75, tilt: 0 },
 ];
 
 /** Map units → world metres (pitch centred on the origin, north = -z). */

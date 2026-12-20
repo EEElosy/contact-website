@@ -166,7 +166,7 @@ export const en = {
     title: 'From lens to wrist in under two seconds.',
     sub: 'Scroll to take the system apart.',
     parts: [
-      { k: 'Camera', body: 'Seven synchronised 4K cameras, six on the stands and one on the referee.' },
+      { k: 'Camera', body: 'Seven synchronised 4K cameras, six near ground level facing upward and one on the referee.' },
       { k: 'Edge server', body: 'On-site GPU server. Faces are analysed in the stadium and never leave it as video.' },
       { k: 'Cloud', body: 'Receives only anonymous signals for reporting, model updates and audit logs.' },
       { k: 'Referee device', body: 'A wrist display and the VAR monitor show the signal. Nothing is decided automatically.' },
