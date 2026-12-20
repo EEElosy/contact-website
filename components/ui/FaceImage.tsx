@@ -18,6 +18,9 @@ function nearest(person: PersonId, expr: Expr) {
   return READY[person].reduce((a, b) => (far(b) < far(a) ? b : a));
 }
 
+/** Lets the shirt fade out instead of ending in a hard edge. */
+const FADE = 'linear-gradient(#000 80%, transparent 99%)';
+
 /** Picture of a 3D head with tinted tracking dots — used on phones and with reduced motion. */
 export default function FaceImage({
   person = 'deniz',
@@ -41,7 +44,7 @@ export default function FaceImage({
   return (
     <div className={`${pos} aspect-square ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset(`${file}.webp`)} width={512} height={512} alt={title ?? 'Character face'} className="h-full w-full object-contain" />
+      <img src={asset(`${file}.webp`)} width={512} height={512} alt={title ?? 'Character face'} className="h-full w-full object-contain" style={{ maskImage: FADE, WebkitMaskImage: FADE }} />
       {mesh > 0 && (
         <div aria-hidden className="absolute inset-0 transition-colors" style={{ opacity: mesh, backgroundColor: meshColor, mask: dots, WebkitMask: dots }} />
       )}
